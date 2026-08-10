@@ -10,7 +10,7 @@ tags = {
 }
 
 resource "aws_security_group" "allow_tls" {
-  name        = "allow-all-terraform"     # this for AWS account
+  name        = "allow-all-terraform-change"     # this for AWS account
   description = "Allow TLS inbound traffic and all outbound traffic"
 
  egress {
@@ -28,8 +28,13 @@ resource "aws_security_group" "allow_tls" {
     cidr_blocks      = ["0.0.0.0/0"]
     ipv6_cidr_blocks = ["::/0"]
   }
+
   tags = {
     Name = "allow-all-terraform"
+  }
+
+  lifecycle {
+    create_before_destroy = true
   }
 }
   
